@@ -7,9 +7,9 @@
   const SPORT = { swim: 'Swim', bike: 'Bike', run: 'Run', lift: 'Lift', race: 'Race', rest: 'Rest' };
 
   const DEFAULT_LIFTS = {
-    A: ['Pull-up 3 x 6 to 8', 'Close-grip lat pulldown 3 x 8', 'T-bar row 3 x 8 to 10', 'Rear delt cable fly 3 x 12', 'Hammer curl 3 x 12, then barbell curl 2 x 12', 'Ab cable crunch 3 x 15', 'Hanging leg raise 3 x 10'],
+    A: ['Pull-up 3 x 6 to 8', 'Close-grip lat pulldown 3 x 8', 'T-bar row 3 x 8 to 10', 'Rear delt cable fly 3 x 12', 'Hammer curl 3 x 12, then barbell curl 2 x 12', 'Ab cable crunch 3 x 15', 'Leg raise 3 x 10'],
     B: ['Bench press 3 x 8 to 10', 'Incline bench press 3 x 8 to 10', 'Military press 3 x 8 to 10', 'Pec deck 2 x 12 to 15', 'Overhead triceps extension 3 x 10', 'Straight-bar triceps pushdown 3 x 12'],
-    C: ['Back squat or goblet squat 3 x 10', 'Romanian deadlift 3 x 10', 'Walking lunges 3 x 10 per leg', 'Hip thrust 3 x 12', 'Standing calf raise 3 x 15', 'Plank circuit 3 rounds', 'Dead bug 3 x 12']
+    C: ['Back squat or goblet squat 3 x 10', 'Romanian deadlift 3 x 10', 'Walking lunges 3 x 10 per leg', 'Hip thrust 3 x 12', 'Standing calf raise 3 x 15', 'Ab cable crunch 3 x 15', 'Leg raise 3 x 10', 'Plank circuit 3 rounds']
   };
   const GEAR = [
     ['Before Jan 4', [['g1', 'Goggles', '$40'], ['g2', 'Swim cap', '$10'], ['g3', 'Training suit', '$60'], ['g4', 'Pull buoy, kickboard and fins', '$50']]],
@@ -25,7 +25,7 @@
     settings: {
       startDate: '2027-01-04', units: 'yd', pool: 25, reminder: '07:30', ntfyTopic: '', notify: false,
       paces: { easy: '5:10-5:40', long: '5:15-5:45', tempo: '4:25-4:35', brick: '5:20-5:50', marathon: '5:30-5:50', race70: '5:35-5:55' },
-      lifts: JSON.parse(JSON.stringify(DEFAULT_LIFTS)), liftsV: 3
+      lifts: JSON.parse(JSON.stringify(DEFAULT_LIFTS)), liftsV: 4
     },
     done: {}, busy: {}, checks: {}, results: {}, weekNotes: {}, ntfySent: {}
   });
@@ -39,7 +39,7 @@
         d.settings = Object.assign(defaults().settings, raw.settings || {});
         d.settings.paces = Object.assign(defaults().settings.paces, (raw.settings || {}).paces || {});
         d.settings.lifts = Object.assign(defaults().settings.lifts, (raw.settings || {}).lifts || {});
-        if (d.settings.liftsV !== 3) { d.settings.lifts = JSON.parse(JSON.stringify(DEFAULT_LIFTS)); d.settings.liftsV = 3; }
+        if (d.settings.liftsV !== 4) { d.settings.lifts = JSON.parse(JSON.stringify(DEFAULT_LIFTS)); d.settings.liftsV = 4; }
       }
     } catch (e) { /* ignore */ }
     return d;
