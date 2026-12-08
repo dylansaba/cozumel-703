@@ -7,9 +7,9 @@
   const SPORT = { swim: 'Swim', bike: 'Bike', run: 'Run', lift: 'Lift', race: 'Race', rest: 'Rest' };
 
   const DEFAULT_LIFTS = {
-    A: ['Back squat or goblet squat 3 x 12', 'Romanian deadlift 3 x 12', 'Walking lunges 3 x 12 per leg', 'Standing calf raise 3 x 15', 'Plank 3 x 45 s', 'Dead bug 3 x 12'],
-    B: ['Dumbbell bench press 3 x 12', 'Bent-over row 3 x 12', 'Lat pulldown or pull-up 3 x 10', 'Overhead press 3 x 12', 'Face pull 3 x 15', 'Hanging leg raise 3 x 12'],
-    C: ['Deadlift (trap bar or conventional) 3 x 10', 'Step-up 3 x 12 per leg', 'Single-arm dumbbell row 3 x 12', 'Push-up 3 x as many as you can', 'Hip thrust 3 x 12', 'Pallof press 3 x 12 per side']
+    A: ['Pull-up or lat pulldown 3 x 10', 'Bent-over row 3 x 12', 'Single-arm dumbbell row 3 x 12 per arm', 'Face pull 3 x 15', 'Dumbbell curl 3 x 12', 'Hanging leg raise 3 x 12', 'Cable crunch 3 x 15', 'Plank 3 x 45 s'],
+    B: ['Dumbbell bench press 3 x 12', 'Overhead press 3 x 12', 'Incline dumbbell press 3 x 12', 'Lateral raise 3 x 15', 'Triceps pushdown 3 x 12', 'Push-up 3 x as many as you can'],
+    C: ['Back squat or goblet squat 3 x 12', 'Romanian deadlift 3 x 12', 'Walking lunges 3 x 12 per leg', 'Hip thrust 3 x 12', 'Standing calf raise 3 x 15', 'Ab wheel or dead bug 3 x 12', 'Pallof press 3 x 12 per side']
   };
   const GEAR = [
     ['Before Jan 4', [['g1', 'Goggles', '$40'], ['g2', 'Swim cap', '$10'], ['g3', 'Training suit', '$60'], ['g4', 'Pull buoy, kickboard and fins', '$50']]],
@@ -25,7 +25,7 @@
     settings: {
       startDate: '2027-01-04', units: 'yd', pool: 25, reminder: '07:30', ntfyTopic: '', notify: false,
       paces: { easy: '5:10-5:40', long: '5:15-5:45', tempo: '4:25-4:35', brick: '5:20-5:50', marathon: '5:30-5:50', race70: '5:35-5:55' },
-      lifts: JSON.parse(JSON.stringify(DEFAULT_LIFTS))
+      lifts: JSON.parse(JSON.stringify(DEFAULT_LIFTS)), liftsV: 2
     },
     done: {}, busy: {}, checks: {}, results: {}, weekNotes: {}, ntfySent: {}
   });
@@ -39,6 +39,7 @@
         d.settings = Object.assign(defaults().settings, raw.settings || {});
         d.settings.paces = Object.assign(defaults().settings.paces, (raw.settings || {}).paces || {});
         d.settings.lifts = Object.assign(defaults().settings.lifts, (raw.settings || {}).lifts || {});
+        if (d.settings.liftsV !== 2) { d.settings.lifts = JSON.parse(JSON.stringify(DEFAULT_LIFTS)); d.settings.liftsV = 2; }
       }
     } catch (e) { /* ignore */ }
     return d;
@@ -140,7 +141,7 @@
       }
       case 'lift': {
         const items = S.settings.lifts[s.kind] || [];
-        const names = { A: 'Lift A: legs and core', B: 'Lift B: upper body', C: 'Lift C: full body' };
+        const names = { A: 'Lift A: pull and abs', B: 'Lift B: push', C: 'Lift C: legs and abs' };
         return { title: names[s.kind] + (s.light ? ' (light)' : ''), tag: 'Lift ' + s.kind, detail: (s.light ? 'Light week: 2 sets per exercise, stop well short of failure.' : 'Moderate weight, high reps. Rest 60 to 90 s.'), list: items, dist: null, effort: 'Moderate' };
       }
       case 'race': {
